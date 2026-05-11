@@ -16,7 +16,6 @@
 |---------|-------------|
 | `git status` | Show working tree status |
 | `git add <file>` | Add file to staging area |
-| `git add .` | Add all changes to staging area |
 | `git commit -m "message"` | Commit staged changes |
 | `git commit -am "message"` | Add and commit in one step |
 | `git push origin <branch>` | Push to remote repository |
@@ -56,12 +55,7 @@
 |---------|-------------|
 | `git restore <file>` | Discard changes (Git 2.23+) |
 | `git restore --staged <file>` | Unstage changes (Git 2.23+) |
-| `git checkout -- <file>` | Discard changes (old syntax) |
-| `git reset HEAD <file>` | Unstage changes (old syntax) |
-| `git reset --soft HEAD~1` | Undo last commit, keep changes |
-| `git reset --hard HEAD~1` | Undo last commit, discard changes |
 | `git revert <commit>` | Create new commit that undoes changes |
-| `git commit --amend` | Modify the last commit |
 
 ## 📦 Stashing
 
@@ -85,21 +79,9 @@
 | `git remote remove <name>` | Remove remote |
 | `git remote set-url <name> <url>` | Change remote URL |
 | `git push -u origin <branch>` | Push and set upstream |
-| `git push --force-with-lease` | Safer force push |
 | `git fetch --prune` | Fetch and remove deleted remote branches |
 
-## 🍒 Advanced Commands
-
-| Command | Description |
-|---------|-------------|
-| `git cherry-pick <commit>` | Apply commit to current branch |
-| `git rebase <branch>` | Rebase current branch onto another |
-| `git rebase -i HEAD~3` | Interactive rebase |
-| `git reflog` | Show reference logs |
-| `git bisect start` | Start binary search for bugs |
-| `git bisect good/bad` | Mark commit as good/bad |
-| `git bisect reset` | End binary search |
-| `git worktree add <path> <branch>` | Add working tree |
+> For advanced commands (rebase, cherry-pick, reflog, bisect, reset, amend, force-push, SSH/GPG, LFS, gc), see [Module 7: Advanced Git Commands](../07-advanced-commands/README.md).
 
 ## 🏷️ Tags
 
@@ -111,16 +93,6 @@
 | `git push origin <tagname>` | Push tag to remote |
 | `git push origin --tags` | Push all tags |
 | `git tag -d <tagname>` | Delete tag |
-
-## 🧹 Maintenance
-
-| Command | Description |
-|---------|-------------|
-| `git gc` | Garbage collection |
-| `git prune` | Remove unreachable objects |
-| `git fsck` | Check repository integrity |
-| `git clean -fd` | Remove untracked files |
-| `git count-objects -vH` | Count objects and size |
 
 ## 🤝 GitHub CLI Commands
 
