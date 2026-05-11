@@ -354,29 +354,26 @@ git push -u origin feature/123-amazing-feature
 
 ```bash
 # Stay up to date with dev (daily)
-git fetch origin
-git rebase origin/dev
+git checkout dev
+git pull origin dev
+git checkout feature/123-amazing-feature
+git merge dev
 
 # Push changes
 git push origin feature/123-amazing-feature
-
-# If rebase creates conflicts:
-git add .
-git rebase --continue
-git push --force-with-lease origin feature/123-amazing-feature
 ```
 
 ### Finishing Work
 
 ```bash
-# 1. Final rebase with dev
+# 1. Make sure your branch is up to date with dev
 git checkout dev
 git pull origin dev
 git checkout feature/123-amazing-feature
-git rebase dev
+git merge dev
 
 # 2. Push final changes
-git push --force-with-lease origin feature/123-amazing-feature
+git push origin feature/123-amazing-feature
 
 # 3. Open Pull Request to dev
 # (merge feature/fix branch into dev)
