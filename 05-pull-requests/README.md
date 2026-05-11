@@ -3,6 +3,7 @@
 ## 🎯 Learning Objectives
 
 By the end of this module, you will be able to:
+
 - Create effective pull requests that communicate clearly
 - Conduct thorough and constructive code reviews
 - Use GitHub's collaboration features effectively
@@ -16,6 +17,7 @@ By the end of this module, you will be able to:
 A **Pull Request (PR)** is a way to propose changes to a repository. It's called a "pull request" because you're asking the repository maintainer to "pull" your changes into their codebase.
 
 **Key Benefits:**
+
 - **Code Review**: Get feedback before merging changes
 - **Discussion**: Collaborate on implementation details
 - **Documentation**: Track what changed and why
@@ -24,12 +26,12 @@ A **Pull Request (PR)** is a way to propose changes to a repository. It's called
 
 ### Pull Request vs Merge Request
 
-| Platform | Term | Same Concept |
-|----------|------|--------------|
-| GitHub | Pull Request (PR) | ✅ |
-| GitLab | Merge Request (MR) | ✅ |
-| Bitbucket | Pull Request (PR) | ✅ |
-| Azure DevOps | Pull Request (PR) | ✅ |
+| Platform     | Term               | Same Concept |
+| ------------ | ------------------ | ------------ |
+| GitHub       | Pull Request (PR)  | ✅           |
+| GitLab       | Merge Request (MR) | ✅           |
+| Bitbucket    | Pull Request (PR)  | ✅           |
+| Azure DevOps | Pull Request (PR)  | ✅           |
 
 ## 📝 Creating Effective Pull Requests
 
@@ -56,6 +58,7 @@ A **Pull Request (PR)** is a way to propose changes to a repository. It's called
 ### Step-by-Step: Creating Your First PR
 
 #### 1. Create and Work on Feature Branch
+
 ```bash
 # Create feature branch
 git checkout dev
@@ -76,6 +79,7 @@ git push -u origin feature/add-user-profile
 #### 2. Open Pull Request on GitHub
 
 **Via Web Interface:**
+
 1. Go to your repository on GitHub
 2. Click "Compare & pull request" (appears after pushing)
 3. Or: Go to "Pull requests" → "New pull request"
@@ -84,6 +88,7 @@ git push -u origin feature/add-user-profile
 ### Writing Great PR Descriptions
 
 #### PR Title Best Practices
+
 ```bash
 # ✅ Good titles
 "Add user authentication system"
@@ -99,31 +104,38 @@ git push -u origin feature/add-user-profile
 ```
 
 #### PR Description Template
+
 ```markdown
 ## 📋 Description
+
 Brief summary of what this PR does and why.
 
 ## 🎯 Type of Change
+
 - [ ] Bug fix (non-breaking change which fixes an issue)
 - [ ] New feature (non-breaking change which adds functionality)
 - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
 - [ ] Documentation update
 
 ## 🧪 How Has This Been Tested?
+
 - [ ] Unit tests
 - [ ] Integration tests
 - [ ] Manual testing
 - [ ] Cross-browser testing
 
 ## 📸 Screenshots (if applicable)
+
 Before: [screenshot]
 After: [screenshot]
 
 ## 🔗 Related Issues
+
 Fixes #123
 Related to #456
 
 ## ✅ Checklist
+
 - [ ] My code follows the style guidelines of this project
 - [ ] I have performed a self-review of my own code
 - [ ] I have commented my code, particularly in hard-to-understand areas
@@ -136,11 +148,13 @@ Related to #456
 ### PR Size Best Practices
 
 **Ideal PR Size:**
+
 - **Small**: 1-50 lines changed
 - **Medium**: 50-200 lines changed
 - **Large**: 200+ lines (try to avoid)
 
 **Tips for Right-Sized PRs:**
+
 ```bash
 # Check your PR size before opening
 git diff --stat dev...feature-branch
@@ -159,12 +173,14 @@ git checkout -b feature/part-2
 ### The Code Review Mindset
 
 **As a Reviewer:**
+
 - **Be constructive**: Focus on the code, not the person
 - **Be specific**: Point out exact issues and suggest solutions
 - **Be timely**: Review PRs promptly (within 24-48 hours)
 - **Be thorough**: Check functionality, style, performance, security
 
 **As an Author:**
+
 - **Be open**: Accept feedback gracefully
 - **Be responsive**: Address comments promptly
 - **Be clear**: Explain your decisions when needed
@@ -173,54 +189,60 @@ git checkout -b feature/part-2
 ### What to Look for in Code Reviews
 
 #### 1. Functionality
+
 ```javascript
 // ✅ Good: Handles edge cases
 function divide(a, b) {
-    if (b === 0) {
-        throw new Error('Division by zero');
-    }
-    return a / b;
+  if (b === 0) {
+    throw new Error("Division by zero");
+  }
+  return a / b;
 }
 
 // ❌ Poor: No error handling
 function divide(a, b) {
-    return a / b;
+  return a / b;
 }
 ```
 
 #### 2. Code Style and Readability
+
 ```javascript
 // ✅ Good: Clear and readable
 function calculateMonthlyPayment(principal, rate, years) {
-    const monthlyRate = rate / 12;
-    const numberOfPayments = years * 12;
-    
-    return principal * (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
-           (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+  const monthlyRate = rate / 12;
+  const numberOfPayments = years * 12;
+
+  return (
+    (principal * (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments))) /
+    (Math.pow(1 + monthlyRate, numberOfPayments) - 1)
+  );
 }
 
 // ❌ Poor: Unclear variable names
 function calc(p, r, y) {
-    const mr = r / 12;
-    const n = y * 12;
-    return p * (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1);
+  const mr = r / 12;
+  const n = y * 12;
+  return (p * (mr * Math.pow(1 + mr, n))) / (Math.pow(1 + mr, n) - 1);
 }
 ```
 
 #### 3. Performance
+
 ```javascript
 // ✅ Good: Efficient lookup
-const userMap = new Map(users.map(user => [user.id, user]));
+const userMap = new Map(users.map((user) => [user.id, user]));
 const foundUser = userMap.get(userId);
 
 // ❌ Poor: O(n) for each lookup
-const foundUser = users.find(user => user.id === userId);
+const foundUser = users.find((user) => user.id === userId);
 ```
 
 #### 4. Security
+
 ```javascript
 // ✅ Good: Parameterized query
-const query = 'SELECT * FROM users WHERE id = ?';
+const query = "SELECT * FROM users WHERE id = ?";
 db.query(query, [userId]);
 
 // ❌ Poor: SQL injection vulnerability
@@ -231,8 +253,10 @@ db.query(query);
 ### Review Comments Examples
 
 #### Constructive Feedback
+
 ```markdown
 # ✅ Good comments
+
 "Consider using a Map here for O(1) lookups instead of Array.find() which is O(n)"
 
 "This function is doing multiple things. Could we split it into smaller, single-purpose functions?"
@@ -242,6 +266,7 @@ db.query(query);
 "This edge case isn't handled. What happens if the array is empty?"
 
 # ❌ Poor comments
+
 "This is wrong"
 "Bad code"
 "I don't like this"
@@ -249,18 +274,24 @@ db.query(query);
 ```
 
 #### Using GitHub Review Features
-```markdown
+
+````markdown
 # Suggesting changes
+
 ```suggestion
 const users = await fetchUsers();
 const activeUsers = users.filter(user => user.isActive);
 ```
+````
 
 # Asking questions
+
 Why did we choose this approach over using a database query?
 
 # Nitpick (minor suggestion)
+
 Nit: Consider using camelCase for consistency with the rest of the codebase
+
 ```
 
 ## 🏷️ Using Labels, Assignees, and Reviewers
@@ -269,6 +300,7 @@ Nit: Consider using camelCase for consistency with the rest of the codebase
 
 **Common Label Categories:**
 ```
+
 Status:
 🟢 ready-for-review
 🟡 work-in-progress
@@ -291,7 +323,8 @@ S (small)
 M (medium)
 L (large)
 XL (extra-large)
-```
+
+````
 
 ### Assignees vs Reviewers
 
@@ -335,28 +368,33 @@ Ref #123
 # Multiple issues
 Fixes #123, #456, #789
 Fixes #123 and #456
-```
+````
 
 #### Cross-repository References
+
 ```markdown
 # Reference issue in another repo
+
 Fixes user/other-repo#123
 
 # Reference PR in another repo
+
 Related to user/other-repo#456
 ```
 
 ### Using GitHub Issues Effectively
 
 #### Issue Templates
+
 Create `.github/ISSUE_TEMPLATE/bug_report.md`:
+
 ```markdown
 ---
 name: Bug report
 about: Create a report to help us improve
-title: '[BUG] '
+title: "[BUG] "
 labels: bug
-assignees: ''
+assignees: ""
 ---
 
 **Describe the bug**
@@ -364,6 +402,7 @@ A clear and concise description of what the bug is.
 
 **To Reproduce**
 Steps to reproduce the behavior:
+
 1. Go to '...'
 2. Click on '....'
 3. Scroll down to '....'
@@ -376,6 +415,7 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Environment:**
+
 - OS: [e.g. iOS]
 - Browser [e.g. chrome, safari]
 - Version [e.g. 22]
@@ -388,6 +428,7 @@ If applicable, add screenshots to help explain your problem.
 GitHub provides three merge strategies:
 
 #### 1. Merge Commit (Default)
+
 ```bash
 # Creates a merge commit
 main: [A] ── [B] ── [C] ── [M]
@@ -396,11 +437,13 @@ feature:      [D] ── [E] ──↗
 ```
 
 **When to use:**
+
 - Want to preserve feature branch history
 - Working with multiple contributors on a feature
 - Need to see when features were integrated
 
 #### 2. Squash and Merge
+
 ```bash
 # Combines all commits into one
 main: [A] ── [B] ── [C] ── [S]
@@ -409,34 +452,25 @@ feature:      [D] ── [E] ──↗ (squashed into S)
 ```
 
 **When to use:**
+
 - Want clean, linear history
 - Feature has many small/messy commits
 - Individual commits aren't meaningful
 
-#### 3. Rebase and Merge
-```bash
-# Replays commits without merge commit
-main: [A] ── [B] ── [C] ── [D'] ── [E']
-```
+#### Choosing the Right Strategy
 
-**When to use:**
-- Want linear history without merge commits
-- Individual commits are meaningful
-- Small, clean feature branches
-
-### Choosing the Right Strategy
-
-| Scenario | Recommended Strategy | Reason |
-|----------|---------------------|---------|
-| Small bug fix | Squash and merge | Clean history |
-| Large feature with meaningful commits | Merge commit | Preserve context |
-| Hot fix | Rebase and merge | Linear history |
-| Multiple contributors | Merge commit | Preserve attribution |
-| Prototype/experiment | Squash and merge | Hide experimentation |
+| Scenario                              | Recommended Strategy | Reason               |
+| ------------------------------------- | -------------------- | -------------------- |
+| Small bug fix                         | Squash and merge     | Clean history        |
+| Large feature with meaningful commits | Merge commit         | Preserve context     |
+| Hot fix                               | Rebase and merge     | Linear history       |
+| Multiple contributors                 | Merge commit         | Preserve attribution |
+| Prototype/experiment                  | Squash and merge     | Hide experimentation |
 
 ### Repository Settings
 
 Configure default merge strategy:
+
 1. Go to Settings → General
 2. Scroll to "Pull Requests"
 3. Choose default merge options:
@@ -450,42 +484,47 @@ Configure default merge strategy:
 ### GitHub Actions for PRs
 
 Create `.github/workflows/pr.yml`:
+
 ```yaml
 name: PR Workflow
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18'
-    - name: Install dependencies
-      run: npm ci
-    - name: Run tests
-      run: npm test
-    - name: Run linting
-      run: npm run lint
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Run linting
+        run: npm run lint
 ```
 
 ### PR Templates
 
 Create `.github/pull_request_template.md`:
+
 ```markdown
 ## Summary
+
 Brief description of changes
 
 ## Testing
+
 - [ ] Unit tests added/updated
 - [ ] Manual testing completed
 - [ ] All tests pass
 
 ## Checklist
+
 - [ ] Code follows style guidelines
 - [ ] Self-review completed
 - [ ] Documentation updated
@@ -495,6 +534,7 @@ Brief description of changes
 ## 📋 Module 5 Exercises
 
 ### Exercise 1: Create Your First PR
+
 1. Fork a repository or create a new one
 2. Create a feature branch
 3. Make meaningful changes
@@ -502,18 +542,21 @@ Brief description of changes
 5. Open the pull request
 
 ### Exercise 2: Practice Code Review
+
 1. Find open PRs in public repositories
 2. Practice giving constructive feedback
 3. Look for different types of issues (functionality, style, performance)
 4. Practice using GitHub's review features
 
 ### Exercise 3: Link PRs to Issues
+
 1. Create issues for bugs or features
 2. Create PRs that reference these issues
 3. Use different linking keywords
 4. Observe how they close automatically
 
 ### Exercise 4: Merge Strategy Comparison
+
 1. Create multiple small PRs
 2. Try different merge strategies
 3. Compare the resulting Git history
@@ -522,18 +565,19 @@ Brief description of changes
 ## 🔧 Troubleshooting PR Issues
 
 ### PR Shows Unexpected Changes
+
 ```bash
+
 # Check what's being compared
 git log --oneline dev..feature-branch
 
 # Make sure you're branching from the right place
 git merge-base dev feature-branch
 
-# Rebase if needed to clean up
-git rebase dev
 ```
 
 ### Can't Merge PR
+
 ```bash
 # Common reasons and solutions:
 
@@ -556,12 +600,14 @@ git push
 ```
 
 ### Review Comments Not Showing
+
 - Ensure you're on the "Files changed" tab
 - Comments might be on specific lines
 - Check if comments are "pending" (not submitted yet)
 - Refresh the page
 
 ### Accidentally Merged Wrong Branch
+
 ```bash
 # If you have admin access, you can revert
 git revert -m 1 <merge-commit-hash>
@@ -575,6 +621,7 @@ git push origin dev
 ### Draft Pull Requests
 
 **How to create a Draft PR using GitHub UI:**
+
 1. Push your feature branch to GitHub.
 2. Go to your repository on GitHub.
 3. Click "Pull requests" → "New pull request".
@@ -583,16 +630,19 @@ git push origin dev
 6. Fill in the PR details and submit.
 
 **How to mark a Draft PR as ready for review:**
+
 1. Open your draft pull request on GitHub.
 2. Click the "Ready for review" button at the top of the PR page.
 
 **Use draft PRs when:**
+
 - Work is in progress
 - Want early feedback on direction
 - Need to trigger CI for testing
 - Collaborating on implementation
 
 ### Converting Issues to PRs
+
 ```bash
 # Reference issue in branch name
 git checkout -b fix/123-login-bug
@@ -602,7 +652,9 @@ echo "Fixes #123" >> pr-description.md
 ```
 
 ### Cross-Fork PRs
+
 When contributing to open source:
+
 ```bash
 # 1. Fork the repository on GitHub
 # 2. Clone your fork
@@ -622,6 +674,7 @@ git push origin dev
 ```
 
 ### Using Co-authors
+
 ```bash
 # Add co-authors to commits
 git commit -m "Add new feature
@@ -635,19 +688,23 @@ Co-authored-by: John Smith <john@example.com>"
 ### Tracking Team Performance
 
 **Useful Metrics:**
+
 - **PR Lead Time**: Time from creation to merge
 - **Review Time**: Time to first review
 - **Merge Rate**: Percentage of PRs that get merged
 - **Revert Rate**: Percentage of PRs that get reverted
 
 **GitHub Insights:**
+
 1. Go to repository → Insights
 2. Check "Pulse" for recent activity
 3. Use "Contributors" to see individual metrics
 4. "Code frequency" shows commit patterns
 
 ### Setting Up CODEOWNERS
+
 Create `.github/CODEOWNERS`:
+
 ```
 # Global owners
 * @admin-team
