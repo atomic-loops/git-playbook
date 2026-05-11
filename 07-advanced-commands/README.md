@@ -245,6 +245,152 @@ git show abc123
 git bisect reset
 ```
 
+## 🔁 Rebase - Replaying Commits
+
+### What is Rebase?
+
+Rebasing is an alternative to merging that integrates changes from one branch into another. Instead of producing a merge commit, it **replays** the commits of your branch on top of the target branch, creating a new linear history.
+
+> **Warning:** rebasing rewrites history. Only rebase commits that have **not** been pushed to a shared branch. If you rebase commits other people have already pulled, their copy of history will diverge from yours.
+
+### Basic Rebase
+
+```bash
+# Before rebase:
+main:    [A] ── [B] ── [E]
+              ↙
+feature:     [C] ── [D]
+
+# After rebase:
+main:    [A] ── [B] ── [E]
+                      ↘
+feature:               [C'] ── [D']
+```
+
+```bash
+git checkout feature-branch
+git rebase main
+```
+
+`[C']` and `[D']` are new commits with new hashes — the originals are gone, which is why you must not rebase shared commits.
+
+### When to Use Merge vs Rebase
+
+| Situation                   | Recommendation       | Reason                           |
+| --------------------------- | -------------------- | -------------------------------- |
+| **Feature branch → main**   | Merge (with --no-ff) | Preserves feature branch context |
+| **Updating feature branch** | Rebase               | Keeps linear history             |
+| **Shared/public branches**  | Merge only           | Don't rewrite shared history     |
+| **Local cleanup**           | Interactive rebase   | Clean up before sharing          |
+| **Release branches**        | Merge                | Clear release boundaries         |
+| **Hotfix to main**          | Merge or rebase      | Either works, be consistent      |
+
+## 🧩 Squash Merge & `--no-ff`
+
+### Squash Merge
+
+A squash merge combines all of a branch's commits into a single new commit on the target branch. Useful when the feature branch's intermediate commits are noisy (WIP, "fix typo", etc.) and you want clean history on `main`.
+
+```bash
+git checkout main
+git merge --squash feature-branch
+git commit -m "Add complete login feature"
+```
+
+The original feature branch is left intact; only the *target* branch gets one summary commit.
+
+### `--no-ff` (No Fast-Forward) Merge
+
+Forces a merge commit even when a fast-forward would be possible. This preserves the feature-branch boundary in history, which makes it easier to see *which set of commits* shipped a feature.
+
+```bash
+git checkout main
+git merge --no-ff feature-branch
+```
+
+### Comparison
+
+| Strategy         | Result on target branch                           | When to use                                                    |
+| ---------------- | ------------------------------------------------- | -------------------------------------------------------------- |
+| Fast-forward     | Feature commits land directly, no merge commit    | Tiny branches, when linear history is preferred                |
+| `--no-ff` merge  | Feature commits land + a merge commit on top      | When you want the feature boundary visible in history          |
+| `--squash` merge | Single new commit, original commits not preserved | When the branch's commit history is noisy or for tidy releases |
+
+## ✏️ Rewriting Recent Commits — `reset` and `--amend`
+
+> **Warning:** these commands rewrite history. **Do not use them on commits that have been pushed to a shared branch** — you will break your teammates' copies. Safe only on commits that exist only on your local machine or your own personal branch.
+
+### `git reset` — moving the branch pointer back
+
+`git reset` moves the current branch back to an earlier commit. Three variants differ in what they do with your files:
+
+```bash
+# Undo last commit, keep changes in working directory (unstaged)
+git reset --soft HEAD~1
+
+# Undo last commit, keep changes staged (this is the default)
+git reset --mixed HEAD~1
+
+# Undo last commit, discard all changes — DESTRUCTIVE
+git reset --hard HEAD~1
+
+# Undo the last 3 commits, keep their changes staged for re-commit
+git reset --soft HEAD~3
+```
+
+`--hard` is the dangerous one: it deletes uncommitted work without warning. Always run `git status` first to check what you would lose.
+
+### `git commit --amend` — fixing the most recent commit
+
+`--amend` replaces the last commit with a new one (new hash, same parent). Useful for fixing a typo in the message or adding a forgotten file *before* you push.
+
+```bash
+# Fix the last commit's message
+git commit --amend -m "Corrected commit message"
+
+# Add a forgotten file to the last commit (keeps the same message)
+git add forgotten-file.txt
+git commit --amend --no-edit
+
+# Change the author of the last commit
+git commit --amend --author="Name <email@example.com>"
+```
+
+Because `--amend` produces a new commit hash, you must not amend a commit that has already been pushed to a shared branch.
+
+## 🚀 Force-Pushing Safely
+
+When you rewrite local history (via `reset`, `--amend`, or `rebase`), your local branch no longer matches the remote — a normal `git push` will be rejected. Force-pushing overwrites the remote.
+
+### `--force` vs `--force-with-lease`
+
+```bash
+# DANGEROUS: blindly overwrites the remote, even if a teammate pushed
+git push --force origin feature-branch
+
+# SAFER: only overwrites if no one else has pushed since your last fetch
+git push --force-with-lease origin feature-branch
+```
+
+Always prefer `--force-with-lease`. It refuses to push if the remote has moved on, which is the only check protecting you from accidentally overwriting a teammate's work.
+
+### Rules for force-pushing
+
+- **Never** force-push to `main`, `dev`, or any other shared branch.
+- Force-pushing is only safe on **your own personal branch** that no one else is working on.
+- After a rebase or amend on a personal branch, force-push with `--force-with-lease`:
+
+```bash
+git rebase -i HEAD~3                              # clean up local history
+git push --force-with-lease origin feature/cleanup
+```
+
+### If you ever force-push to a shared branch by accident
+
+1. Stop and tell the team immediately — every teammate's local copy is now out of sync.
+2. Use `git reflog` to find the previous tip of the branch.
+3. Reset the branch back to that point and force-push the recovery.
+
 ## 🔄 Interactive Rebase - History Editing
 
 ### What is Interactive Rebase?
@@ -921,6 +1067,119 @@ git submodule update --init --recursive
 
 # Pull latest changes in submodules
 git submodule update --remote
+```
+
+## 🔐 SSH Keys & GPG Signing
+
+HTTPS with a Personal Access Token is enough for most day-to-day work, but SSH keys (for authentication) and GPG signing (for verified commits) give you a more secure and convenient setup once you're comfortable with Git.
+
+### SSH Keys
+
+SSH keys let you push and pull without typing a password or token every time.
+
+#### Step 1: Check for existing keys
+
+```bash
+ls -la ~/.ssh
+# Look for files named id_rsa.pub, id_ecdsa.pub, or id_ed25519.pub
+```
+
+#### Step 2: Generate a new key
+
+```bash
+# Recommended (modern, fast)
+ssh-keygen -t ed25519 -C "your.email@example.com"
+
+# Fallback if your system doesn't support ed25519
+ssh-keygen -t rsa -b 4096 -C "your.email@example.com"
+```
+
+Press Enter to accept the default file location. A passphrase is optional but recommended.
+
+#### Step 3: Add the key to the SSH agent
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+#### Step 4: Add the public key to GitHub
+
+```bash
+# Copy the public key to clipboard
+# macOS:
+pbcopy < ~/.ssh/id_ed25519.pub
+# Linux:
+xclip -sel clip < ~/.ssh/id_ed25519.pub
+# Windows Git Bash:
+clip < ~/.ssh/id_ed25519.pub
+```
+
+Then on GitHub: **Settings → SSH and GPG keys → New SSH key**. Paste the public key and give it a descriptive title (e.g., "Work Laptop").
+
+#### Step 5: Test the connection
+
+```bash
+ssh -T git@github.com
+# Expected: "Hi username! You've successfully authenticated..."
+```
+
+#### Step 6: Use SSH URLs
+
+```bash
+# Clone via SSH
+git clone git@github.com:username/repo.git
+
+# Switch an existing repo from HTTPS to SSH
+git remote set-url origin git@github.com:username/repo.git
+```
+
+### GPG Commit Signing
+
+Signed commits prove that the commit was actually made by you (not just somebody using your name and email in `git config`). GitHub shows them with a "Verified" badge.
+
+#### Step 1: Generate a GPG key
+
+```bash
+gpg --full-generate-key
+# Choose RSA and RSA, 4096 bits, key never expires (or your choice)
+# Use the same email as your GitHub account
+```
+
+#### Step 2: Get the key ID
+
+```bash
+gpg --list-secret-keys --keyid-format=long
+# Look for: sec   rsa4096/<KEY_ID> ...
+```
+
+#### Step 3: Tell Git to sign with that key
+
+```bash
+git config --global user.signingkey <KEY_ID>
+git config --global commit.gpgsign true   # sign every commit by default
+git config --global tag.gpgsign true      # sign tags too
+```
+
+#### Step 4: Export and add the public key to GitHub
+
+```bash
+gpg --armor --export <KEY_ID>
+# Copy the output (BEGIN PGP PUBLIC KEY BLOCK ... END)
+```
+
+On GitHub: **Settings → SSH and GPG keys → New GPG key**. Paste and save.
+
+### Troubleshooting
+
+```bash
+# SSH: permission denied
+ssh-add -l                    # check that the key is loaded
+ssh-add ~/.ssh/id_ed25519     # re-add if not
+ssh -T git@github.com         # re-test
+
+# GPG: "gpg failed to sign the data"
+export GPG_TTY=$(tty)         # add to ~/.bashrc or ~/.zshrc
 ```
 
 ## ✅ Module 7 Checklist
