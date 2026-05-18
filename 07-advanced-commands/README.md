@@ -861,6 +861,35 @@ npx husky add .husky/pre-commit "npm test"
 4. **Test hooks thoroughly**: Bad hooks can break workflows
 5. **Document hooks**: Explain what they do and why
 
+## ⚙️ GitHub Actions for PRs
+
+GitHub Actions let you run automated checks (tests, linting, builds) on every pull request before it can be merged. This is the server-side counterpart to local Git hooks.
+
+Create `.github/workflows/pr.yml`:
+
+```yaml
+name: PR Workflow
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Run linting
+        run: npm run lint
+```
+
 ## 🚀 Git Performance and Maintenance
 
 ### Repository Optimization

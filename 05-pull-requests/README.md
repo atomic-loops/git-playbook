@@ -481,33 +481,6 @@ Configure default merge strategy:
 
 ## 🤖 Automating PR Workflows
 
-### GitHub Actions for PRs
-
-Create `.github/workflows/pr.yml`:
-
-```yaml
-name: PR Workflow
-on:
-  pull_request:
-    branches: [main]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: "18"
-      - name: Install dependencies
-        run: npm ci
-      - name: Run tests
-        run: npm test
-      - name: Run linting
-        run: npm run lint
-```
-
 ### PR Templates
 
 Create `.github/pull_request_template.md`:

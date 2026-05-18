@@ -146,7 +146,11 @@ git merge main
 
 # End of day routine:
 git add path/to/files
-git commit -m "feat(feature): progress on user dashboard"
+git commit -m "feat: progress on user dashboard"
+# Other commit message examples:
+git commit -m "fix: correct login validation error"
+git commit -m "style: format dashboard component"
+git commit -m "chore: update project dependencies"
 git push origin feature/my-feature
 ```
 

@@ -96,10 +96,7 @@ feature/payment-integration
 
 # Bug fixes
 fix/header-styling
-
-# Releases
-release/v1.2.0
-release/2023-q4
+hotfix/security-patch
 
 ```
 
@@ -302,7 +299,6 @@ hotfix:    [M] ── [N]
 - **main**: Production-ready code
 - **dev**: Integration branch for features
 - **feature/\***: Individual features
-- **release/\***: Release preparation
 - **hotfix/\***: Emergency fixes
 
 **Commands:**
@@ -317,16 +313,6 @@ git checkout develop
 git merge --no-ff feature/new-login
 git branch -d feature/new-login
 
-# Create release
-git checkout develop
-git checkout -b release/v1.2.0
-
-# Finish release
-git checkout main
-git merge --no-ff release/v1.2.0
-git checkout develop
-git merge --no-ff release/v1.2.0
-git tag v1.2.0
 ```
 
 ### 2. GitHub Flow
