@@ -3,6 +3,7 @@
 ## 🎯 Learning Objectives
 
 By the end of this module, you will be able to:
+
 - Implement effective commit message conventions
 - Create atomic commits that enhance project history
 - Maintain a clean and deployable main branch
@@ -14,6 +15,7 @@ By the end of this module, you will be able to:
 ### Why Commit Messages Matter
 
 Good commit messages:
+
 - **Communicate intent** to future developers
 - **Enable automation** (changelog generation, releases)
 - **Improve debugging** (git bisect, git blame)
@@ -74,6 +76,7 @@ Breaking change: Payment API endpoints have changed
 ### What are Atomic Commits?
 
 Atomic commits are:
+
 - **Self-contained**: Each commit represents one logical change
 - **Complete**: The codebase works after the commit
 - **Focused**: Only related changes are included
@@ -132,16 +135,22 @@ Set up in GitHub: Settings → Branches → Add rule
 git checkout main
 git pull origin main
 git checkout feature/my-feature
-git rebase main  # Keep feature branch up-to-date
+git merge main  # Keep feature branch up-to-date
 
 # During development:
 # Every 2-3 hours or before major changes:
-git fetch origin
-git rebase origin/main
+git checkout main
+git pull origin main
+git checkout feature/my-feature
+git merge main
 
 # End of day routine:
-git add .
-git commit -m "feat(feature): progress on user dashboard"
+git add path/to/files
+git commit -m "feat: progress on user dashboard"
+# Other commit message examples:
+git commit -m "fix: correct login validation error"
+git commit -m "style: format dashboard component"
+git commit -m "chore: update project dependencies"
 git push origin feature/my-feature
 ```
 
@@ -152,8 +161,8 @@ git push origin feature/my-feature
 ```javascript
 // Feature flag implementation
 const featureFlags = {
-  newUserDashboard: process.env.FEATURE_NEW_DASHBOARD === 'true',
-  enhancedSearch: process.env.FEATURE_ENHANCED_SEARCH === 'true'
+  newUserDashboard: process.env.FEATURE_NEW_DASHBOARD === "true",
+  enhancedSearch: process.env.FEATURE_ENHANCED_SEARCH === "true",
 };
 
 // Usage in code
@@ -176,16 +185,11 @@ feature/payment-integration
 fix/login-validation
 hotfix/security-patch
 release/v1.2.0
-experiment/new-ui-framework
 
 # Issue-based naming:
 feature/123-user-profiles
 fix/456-memory-leak
 hotfix/789-sql-injection
-
-# User-based naming (for long-running work):
-john/refactor-database
-sarah/performance-optimization
 ```
 
 ### Naming Rules
@@ -204,23 +208,27 @@ sarah/performance-optimization
 ## Code Review Checklist
 
 ### Functionality
+
 - [ ] Code does what it's supposed to do
 - [ ] Edge cases are handled
 - [ ] Error handling is appropriate
 - [ ] Performance considerations addressed
 
 ### Code Quality
+
 - [ ] Code is readable and well-commented
 - [ ] Functions/classes have single responsibility
 - [ ] No code duplication
 - [ ] Follows team coding standards
 
 ### Testing
+
 - [ ] Adequate test coverage
 - [ ] Tests are meaningful and not just for coverage
 - [ ] Tests pass locally and in CI
 
 ### Security
+
 - [ ] No sensitive data in code
 - [ ] Input validation where needed
 - [ ] Authentication/authorization appropriate
@@ -232,24 +240,28 @@ sarah/performance-optimization
 # Team Git Workflow Agreement
 
 ## Branching
+
 - Create feature branches from main
 - Use descriptive branch names with prefixes
 - Keep branches short-lived (< 1 week)
 - Delete branches after merging
 
 ## Commits
+
 - Use conventional commit messages
 - Make atomic commits
 - Squash "fix typo" type commits before merging
 - Test changes before committing
 
 ## Pull Requests
+
 - Open draft PRs for early feedback
 - Request specific reviewers
 - Address all review comments
 - Update PR description as changes are made
 
 ## Code Review
+
 - Review PRs within 24 hours
 - Be constructive and specific in feedback
 - Test the changes locally when needed
@@ -259,24 +271,28 @@ sarah/performance-optimization
 ## 📋 Module 9 Exercises
 
 ### Exercise 1: Commit Message Practice
+
 1. Review your recent commits
 2. Rewrite poor commit messages using conventional format
 3. Practice writing descriptive commit messages
 4. Set up commit message template
 
 ### Exercise 2: Atomic Commits
+
 1. Make a large change affecting multiple areas
 2. Break it into atomic commits
 3. Practice staging changes selectively
 4. Use interactive staging
 
 ### Exercise 3: Team Workflow
+
 1. Set up branch protection rules
 2. Create a team workflow agreement
 3. Practice the PR review process
 4. Implement feature flags in a project
 
 ### Exercise 4: Branch Management
+
 1. Establish branch naming conventions
 2. Set up automated branch cleanup
 3. Practice frequent pulling and rebasing
@@ -288,17 +304,8 @@ sarah/performance-optimization
 
 ```bash
 # Merge conflicts from infrequent pulling
-git pull --rebase origin main  # Rebase instead of merge
+git pull origin main
 git mergetool                  # Use merge tool for conflicts
-
-# Accidental commits to main
-git log --oneline -5           # Find the commits
-git reset --soft HEAD~2        # Move commits to staging
-git checkout -b feature/fix    # Create feature branch
-git commit -m "Move commits to feature branch"
-
-# Force push conflicts
-git push --force-with-lease origin feature-branch  # Safer than --force
 ```
 
 ## 💡 Advanced Team Practices
@@ -339,18 +346,21 @@ git push origin feature/auth
 ## Creating a Positive Review Culture
 
 ### For Authors
+
 - Self-review before requesting review
 - Provide context in PR description
 - Be responsive to feedback
 - Don't take feedback personally
 
 ### For Reviewers
+
 - Assume positive intent
 - Explain the "why" behind suggestions
 - Recognize good code
 - Focus on learning opportunities
 
 ### For Teams
+
 - Establish review guidelines
 - Regular retrospectives on review process
 - Share knowledge through reviews
@@ -374,4 +384,4 @@ Before moving to Module 10, ensure you can:
 
 ---
 
-**Next Module**: [Module 10: Common Pitfalls & Solutions](../10-pitfalls/README.md)
+**Next Module**: [Module 10: Common Pitfalls &amp; Solutions](../10-pitfalls/README.md)

@@ -16,6 +16,7 @@ Please commit your changes or stash them before you merge.
 **Solutions:**
 
 1. **Commit your changes:**
+
    ```bash
    git add .
    git commit -m "WIP: Save changes before pull"
@@ -23,6 +24,7 @@ Please commit your changes or stash them before you merge.
    ```
 
 2. **Stash your changes:**
+
    ```bash
    git stash
    git pull origin main
@@ -51,12 +53,14 @@ hint: (e.g., 'git pull ...') before pushing again.
 **Solutions:**
 
 1. **Pull first, then push:**
+
    ```bash
    git pull origin main
    git push origin main
    ```
 
 2. **Pull with rebase:**
+
    ```bash
    git pull --rebase origin main
    git push origin main
@@ -85,24 +89,27 @@ Automatic merge failed; fix conflicts and then commit the result.
    - Look for conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
    - Edit files to resolve conflicts
    - Save files
+
    ```bash
    git add .
    git commit -m "Resolve merge conflicts"
    ```
 
 2. **Use merge tool:**
+
    ```bash
    git mergetool
    git commit -m "Resolve merge conflicts"
    ```
 
 3. **Choose one version:**
+
    ```bash
    # Use current branch version
    git checkout --ours file.txt
    # OR use incoming branch version
    git checkout --theirs file.txt
-   
+
    git add file.txt
    git commit -m "Resolve merge conflicts"
    ```
@@ -123,6 +130,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Solutions:**
 
 1. **Create branch at current position and reset main:**
+
    ```bash
    # Create new branch with your changes
    git branch feature-branch
@@ -150,11 +158,12 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Solutions:**
 
 1. **Use reflog to find and restore:**
+
    ```bash
    # Find the deleted branch tip
    git reflog
    # Look for: abc123 (HEAD -> deleted-branch) commit message
-   
+
    # Recreate branch
    git branch recovered-branch abc123
    ```
@@ -164,6 +173,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Solutions:**
 
 1. **If not pushed yet:**
+
    ```bash
    # Undo last commit but keep changes
    git reset --soft HEAD~1
@@ -173,10 +183,11 @@ Automatic merge failed; fix conflicts and then commit the result.
    ```
 
 2. **If already pushed (requires rewriting history):**
+
    ```bash
    # Use BFG Repo Cleaner or git-filter-repo (preferred over git filter-branch)
    # See: https://github.com/newren/git-filter-repo
-   
+
    # Communicate with your team about the history rewrite!
    ```
 
@@ -187,11 +198,13 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Solutions:**
 
 1. **Garbage collection:**
+
    ```bash
    git gc
    ```
 
 2. **Aggressive garbage collection:**
+
    ```bash
    git gc --aggressive
    ```
@@ -206,6 +219,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Solutions:**
 
 1. **Find large files:**
+
    ```bash
    git rev-list --objects --all | \
      git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | \
@@ -215,6 +229,7 @@ Automatic merge failed; fix conflicts and then commit the result.
    ```
 
 2. **Convert to Git LFS:**
+
    ```bash
    # Install Git LFS if needed
    git lfs install
@@ -245,6 +260,7 @@ error: could not apply abc123... commit message
 **Solutions:**
 
 1. **Resolve conflicts and continue:**
+
    ```bash
    # Edit conflicted files
    git add .
@@ -252,6 +268,7 @@ error: could not apply abc123... commit message
    ```
 
 2. **Skip problematic commit:**
+
    ```bash
    git rebase --skip
    ```
@@ -279,11 +296,13 @@ error: could not apply abc123... commit message
 **Solutions:**
 
 1. **Test SSH connection:**
+
    ```bash
    ssh -T git@github.com
    ```
 
 2. **Add key to SSH agent:**
+
    ```bash
    eval "$(ssh-agent -s)"
    ssh-add ~/.ssh/id_ed25519
@@ -300,13 +319,14 @@ error: could not apply abc123... commit message
 **Solutions:**
 
 1. **Use credential helper:**
+
    ```bash
    # For macOS
    git config --global credential.helper osxkeychain
-   
+
    # For Windows
    git config --global credential.helper wincred
-   
+
    # For Linux
    git config --global credential.helper cache
    ```
@@ -345,6 +365,7 @@ HEAD detached at abc123
 **Solutions:**
 
 1. **Create a branch to save your work:**
+
    ```bash
    git branch temp-branch
    git checkout temp-branch
@@ -360,11 +381,13 @@ HEAD detached at abc123
 **Solutions:**
 
 1. **Check repository integrity:**
+
    ```bash
    git fsck --full
    ```
 
 2. **Try to repair:**
+
    ```bash
    git reflog expire --expire=now --all
    git gc --prune=now --aggressive
@@ -383,6 +406,7 @@ HEAD detached at abc123
 If you've tried the above solutions and still face issues, here are some emergency procedures:
 
 1. **Make a complete backup:**
+
    ```bash
    # Copy entire repository including .git folder
    cp -r my-repo my-repo-backup

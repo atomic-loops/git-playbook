@@ -3,9 +3,10 @@
 ## 🎯 Learning Objectives
 
 By the end of this module, you will be able to:
+
 - Understand why branches are essential for team development
 - Create, switch, and manage branches effectively
-- Choose between merging and rebasing based on the situation
+- Use merging to integrate changes between branches
 - Resolve merge conflicts confidently
 - Implement effective branching strategies for your team
 
@@ -23,6 +24,7 @@ main: [A] ── [B] ── [💥 Broken] ── [C] ── [💥 More Broken] �
 ```
 
 **Problems:**
+
 - **Broken main branch**: New features break existing functionality
 - **Integration nightmares**: Multiple developers stepping on each other
 - **No experimentation**: Fear of breaking things prevents innovation
@@ -40,6 +42,7 @@ feature-2:                     [merge]
 ```
 
 **Benefits:**
+
 - **Isolated development**: Each feature developed independently
 - **Stable main**: Main branch stays deployable
 - **Easy experimentation**: Try ideas without fear
@@ -79,33 +82,22 @@ git push origin --delete feature-login  # Delete remote branch
 ### Branch Naming Conventions
 
 Good branch names are:
+
 - **Descriptive**: Clearly explain the purpose
 - **Consistent**: Follow team conventions
 - **Hierarchical**: Use prefixes to categorize
 
 **Common Patterns:**
+
 ```bash
 # Feature branches
 feature/user-authentication
 feature/payment-integration
-feat/responsive-design
 
 # Bug fixes
-bugfix/login-validation
-hotfix/security-patch
 fix/header-styling
+hotfix/security-patch
 
-# Releases
-release/v1.2.0
-release/2023-q4
-
-# Experimental
-experiment/new-ui-framework
-spike/performance-testing
-
-# Personal branches
-username/feature-name
-john/refactor-database
 ```
 
 ### Working with Remote Branches
@@ -119,7 +111,6 @@ git fetch origin
 
 # Create local branch from remote
 git checkout -b feature-login origin/feature-login
-git switch -c feature-login origin/feature-login
 
 # Track existing remote branch
 git branch --set-upstream-to=origin/feature-login feature-login
@@ -128,18 +119,14 @@ git branch --set-upstream-to=origin/feature-login feature-login
 git branch -vv
 ```
 
-## 🔄 Merging vs Rebasing
+## 🔄 Merging
 
-### Understanding the Difference
-
-Both merging and rebasing integrate changes from one branch into another, but they do it differently:
-
-**Merging**: Creates a merge commit that combines two branches
-**Rebasing**: Replays commits from one branch onto another
+Merging integrates changes from one branch into another by creating a commit that combines them.
 
 ### Merge Strategies
 
 #### 1. Fast-Forward Merge
+
 ```bash
 # When target branch hasn't diverged
 main:    [A] ── [B]
@@ -156,6 +143,7 @@ git merge feature-branch    # Fast-forward automatically
 ```
 
 #### 2. Three-Way Merge (Merge Commit)
+
 ```bash
 # When both branches have new commits
 main:    [A] ── [B] ── [E]
@@ -171,75 +159,14 @@ feature:     [C] ── [D] ─────↗
 ```bash
 git checkout main
 git merge feature-branch    # Creates merge commit
-git merge --no-ff feature-branch  # Force merge commit
 ```
-
-#### 3. Squash Merge
-```bash
-# Combines all feature commits into single commit
-main:    [A] ── [B] ── [E] ── [F]
-              ↙               ↗
-feature:     [C] ── [D] ─────↗ (squashed into F)
-```
-
-```bash
-git checkout main
-git merge --squash feature-branch
-git commit -m "Add complete login feature"
-```
-
-### Rebasing
-
-#### Basic Rebase
-```bash
-# Before rebase:
-main:    [A] ── [B] ── [E]
-              ↙
-feature:     [C] ── [D]
-
-# After rebase:
-main:    [A] ── [B] ── [E]
-                      ↘
-feature:               [C'] ── [D']
-```
-
-```bash
-git checkout feature-branch
-git rebase main
-```
-
-#### Interactive Rebase
-```bash
-# Rebase last 3 commits interactively
-git rebase -i HEAD~3
-
-# Rebase from specific commit
-git rebase -i abc123
-```
-
-**Interactive Rebase Options:**
-- `pick`: Keep commit as-is
-- `reword`: Change commit message
-- `edit`: Modify commit content
-- `squash`: Combine with previous commit
-- `drop`: Remove commit entirely
-
-### When to Use Merge vs Rebase
-
-| Situation | Recommendation | Reason |
-|-----------|----------------|---------|
-| **Feature branch → main** | Merge (with --no-ff) | Preserves feature branch context |
-| **Updating feature branch** | Rebase | Keeps linear history |
-| **Shared/public branches** | Merge only | Don't rewrite shared history |
-| **Local cleanup** | Interactive rebase | Clean up before sharing |
-| **Release branches** | Merge | Clear release boundaries |
-| **Hotfix to main** | Merge or rebase | Either works, be consistent |
 
 ## 🔧 Conflict Resolution
 
 ### Understanding Merge Conflicts
 
 Conflicts occur when:
+
 - Two branches modify the same lines in a file
 - One branch deletes a file while another modifies it
 - Both branches add files with the same name
@@ -261,6 +188,7 @@ function login(user, pass) {
 ### Resolving Conflicts Step-by-Step
 
 #### 1. When Conflict Occurs
+
 ```bash
 $ git merge feature-branch
 Auto-merging src/auth.js
@@ -269,6 +197,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 ```
 
 #### 2. Identify Conflicted Files
+
 ```bash
 git status
 # Shows:
@@ -278,6 +207,7 @@ git status
 ```
 
 #### 3. Resolve the Conflict
+
 ```bash
 # Open the file and manually resolve
 # Remove conflict markers and choose the correct version
@@ -286,6 +216,7 @@ git mergetool
 ```
 
 #### 4. Mark as Resolved and Complete Merge
+
 ```bash
 git add src/auth.js
 git commit -m "Resolve merge conflict in authentication"
@@ -294,6 +225,7 @@ git commit -m "Resolve merge conflict in authentication"
 ### Conflict Resolution Strategies
 
 #### 1. Manual Resolution
+
 ```bash
 # Original conflict:
 <<<<<<< HEAD
@@ -313,6 +245,7 @@ function login(username, password) {
 ```
 
 #### 2. Choose One Side
+
 ```bash
 # Accept current branch (HEAD)
 git checkout --ours filename.js
@@ -326,6 +259,7 @@ git merge -X theirs feature-branch  # Prefer incoming branch
 ```
 
 #### 3. Using Merge Tools
+
 ```bash
 # Configure merge tool (one-time setup)
 git config --global merge.tool vimdiff
@@ -361,13 +295,14 @@ hotfix:    [M] ── [N]
 ```
 
 **Branches:**
+
 - **main**: Production-ready code
 - **dev**: Integration branch for features
-- **feature/***: Individual features
-- **release/***: Release preparation
-- **hotfix/***: Emergency fixes
+- **feature/\***: Individual features
+- **hotfix/\***: Emergency fixes
 
 **Commands:**
+
 ```bash
 # Start new feature
 git checkout develop
@@ -378,16 +313,6 @@ git checkout develop
 git merge --no-ff feature/new-login
 git branch -d feature/new-login
 
-# Create release
-git checkout develop
-git checkout -b release/v1.2.0
-
-# Finish release
-git checkout main
-git merge --no-ff release/v1.2.0
-git checkout develop
-git merge --no-ff release/v1.2.0
-git tag v1.2.0
 ```
 
 ### 2. GitHub Flow
@@ -401,6 +326,7 @@ feature:  [C] ────┘     [E] ────┘
 ```
 
 **Process:**
+
 1. Create feature branch from main
 2. Make changes and commit
 3. Open pull request
@@ -408,6 +334,7 @@ feature:  [C] ────┘     [E] ────┘
 5. Merge to main
 
 **Commands:**
+
 ```bash
 # Start feature
 git checkout main
@@ -477,6 +404,7 @@ git fetch -p && git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -d
 ### Branch Protection
 
 In GitHub, protect important branches:
+
 1. Go to Settings → Branches
 2. Add rule for `main` branch:
    - Require pull request reviews
@@ -503,6 +431,7 @@ git read-tree -m -u HEAD
 ## 📋 Module 4 Exercises
 
 ### Exercise 1: Basic Branching
+
 1. Create a new repository
 2. Create multiple feature branches
 3. Make commits on each branch
@@ -510,18 +439,14 @@ git read-tree -m -u HEAD
 5. Merge branches back to main
 
 ### Exercise 2: Conflict Resolution
+
 1. Create two branches from main
 2. Modify the same lines in the same file on both branches
 3. Attempt to merge and resolve the conflict
 4. Try different conflict resolution strategies
 
-### Exercise 3: Rebase Practice
-1. Create a feature branch
-2. Make commits on both main and feature branch
-3. Rebase feature branch onto main
-4. Compare the result with merging
+### Exercise 3: Team Workflow Simulation
 
-### Exercise 4: Team Workflow Simulation
 1. Simulate a team workflow with multiple developers
 2. Use feature branches for different features
 3. Practice pull requests and code review process
@@ -530,6 +455,7 @@ git read-tree -m -u HEAD
 ## 🔧 Troubleshooting Branch Issues
 
 ### "Branch not found" Error
+
 ```bash
 # Update remote branch information
 git fetch origin
@@ -541,16 +467,8 @@ git branch -r | grep branch-name
 git checkout -b branch-name origin/branch-name
 ```
 
-### Accidentally Committed to Wrong Branch
-```bash
-# Move last commit to correct branch
-git checkout correct-branch
-git cherry-pick wrong-branch
-git checkout wrong-branch
-git reset --hard HEAD~1
-```
-
 ### Can't Delete Branch
+
 ```bash
 # If branch is not fully merged
 git branch -D branch-name  # Force delete
@@ -560,40 +478,31 @@ git checkout main
 git branch -d branch-name
 ```
 
-### Lost Commits After Bad Merge
-```bash
-# Find lost commits
-git reflog
-git log --all --oneline
-
-# Recover lost commits
-git checkout lost-commit-hash
-git checkout -b recovery-branch
-```
-
 ## 💡 Best Practices
 
 ### Branch Naming
+
 - Use consistent naming conventions
 - Include issue numbers: `feature/123-user-login`
 - Make names descriptive but concise
 - Use lowercase with hyphens
 
 ### Branch Lifecycle
+
 - Create branches from latest main
 - Keep branches short-lived (< 1 week)
 - Regularly sync with main
 - Delete branches after merging
 
 ### Merge Strategy
+
 - Use consistent merge strategy across team
-- Consider using `--no-ff` for feature merges
-- Squash commits for cleaner history
 - Write good merge commit messages
 
 ### Conflict Prevention
+
 - Communicate about overlapping work
-- Pull/rebase frequently
+- Pull frequently
 - Keep changes focused and small
 - Use consistent code formatting
 
@@ -602,7 +511,7 @@ git checkout -b recovery-branch
 Before moving to Module 5, ensure you can:
 
 - [ ] Create and manage branches effectively
-- [ ] Understand when to use merging vs rebasing
+- [ ] Understand merge strategies (fast-forward, three-way)
 - [ ] Resolve merge conflicts confidently
 - [ ] Implement a branching strategy appropriate for your team
 - [ ] Use advanced branch management techniques
@@ -611,4 +520,4 @@ Before moving to Module 5, ensure you can:
 
 ---
 
-**Next Module**: [Module 5: Pull Requests & Code Review](../05-pull-requests/README.md)
+**Next Module**: [Module 5: Pull Requests &amp; Code Review](../05-pull-requests/README.md)
