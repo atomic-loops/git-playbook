@@ -325,10 +325,10 @@ git merge --no-ff feature-branch
 `git reset` moves the current branch back to an earlier commit. Three variants differ in what they do with your files:
 
 ```bash
-# Undo last commit, keep changes in working directory (unstaged)
+# Undo last commit, keep changes in working directory (staged)
 git reset --soft HEAD~1
 
-# Undo last commit, keep changes staged (this is the default)
+# Undo last commit, keep changes in working directory(unstaged) (this is the default)
 git reset --mixed HEAD~1
 
 # Undo last commit, discard all changes — DESTRUCTIVE
